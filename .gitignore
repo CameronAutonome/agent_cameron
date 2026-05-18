@@ -18,5 +18,8 @@ server/.env
 runs/*
 !runs/.gitkeep
 agents/.backup/
-# Or be more specific (recommended):
+# Google API Secrets
+gmail/credentials.json
+gmail/token.pickle
 gmail/*.json
+gmail/*.pickle

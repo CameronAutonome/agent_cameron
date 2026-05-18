@@ -1,0 +1,1 @@
+Signal: The Agentic Pivot & Infrastructure Fortification\nSource: KersAI, DevFlokers, Google Cloud AI Trends 2026\nRelevance: Shift from 

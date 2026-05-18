@@ -1,0 +1,1 @@
+Signal: The Agentic Pivot & Infrastructure Power Crisis\nSource: KersAI, DevFlokers, Tech-Insider, Hybr\nRelevance: Shift from 

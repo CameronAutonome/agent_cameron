@@ -1,0 +1,1 @@
+Signal: The Great Agentic Divergence & Infrastructure Bottleneck\nSource: Arion Research, Google Cloud, KersAI, AIStackChoice\nRelevance: The simultaneous release of GPT-5.5, Claude Opus 4.7, and DeepSeek V4 in April 2026 has shifted the AI paradigm from 

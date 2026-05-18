@@ -1,0 +1,1 @@
+Signal: The Pivot to Agentic Workflows & MCP Standardization\nSource: NeuralCore Tech, a2a-mcp.org, Salesforce, KersAI\nRelevance: AI has transitioned from a 

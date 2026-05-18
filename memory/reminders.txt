@@ -1,0 +1,2 @@
+CHECK C3Q30 A/B TEST RESULTS: 7AM (Ogmion) vs 7PM (Sieve). Analyze retention and 3s drop-off.
+MONDAY MISSION: Initialize 'Personal Intelligence Officer'. Set up Gmail API (OAuth 2.0) for Odin and cameron.autonome@gmail.com. Integrate inbox scanning into 'scout' missions.

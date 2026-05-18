@@ -1,0 +1,1 @@
+Signal: The Agentic Pivot & Infrastructure Energy War\nSource: Kersai Research, NVIDIA Investor Relations, TechBuzz AI, DevFlokers\nRelevance: The transition from generative chat to autonomous agentic workflows is hitting a physical wall: power grid capacity. The emergence of 

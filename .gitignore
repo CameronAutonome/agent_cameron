@@ -1,0 +1,20 @@
+# Don't commit your actual memory files — they contain personal context
+# Uncomment these if you want to keep your memory private:
+# MEMORY.md
+# memory/*.md
+# !memory/.gitkeep
+
+.DS_Store
+# Dashboard / backend local artifacts
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+server/.env
+runs/*
+!runs/.gitkeep
+agents/.backup/

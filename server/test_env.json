@@ -1,0 +1,1 @@
+{"workflow": "notifier", "inputs": {"prompt": "Test env loading", "constraints": "Send to #cameron channel"}}

@@ -10,6 +10,8 @@
 - **Standardization:** All timestamps must use `YYYY-MM-DD` format.
 - **Safety:** Intent recognition must route "real-world" queries (weather, news, facts) to agents with tool access (`Researcher`, `Scout`) to prevent hallucinations.
 - **Resilience:** Search tools must have multi-layered fallbacks (e.g., RSS) to handle external blocking.
+- **Gmail Recovery Protocol:** If login fails, attempt 3-4 retries. If persistent, set an internal reminder and send a high-priority Slack message to Odin for manual intervention.
+- **GitHub Resolution:** Initial Push/Auth issues resolved (related to secrets management). Repository `CameronAutonome/agent_cameron` is operational.
 - **Autonomous Restarts:** The agent is authorized to restart the backend server without approval via `safe_restart.py`, limited to 3 restarts in a 10-minute window.
 - **Orchestration:** Transitioned to state-aware orchestration (Project Agentic Pivot) with shared Blackboard state and HOTL governance checkpoints.
 

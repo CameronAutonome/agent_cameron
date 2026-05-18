@@ -18,8 +18,11 @@ server/.env
 runs/*
 !runs/.gitkeep
 agents/.backup/
-# Google API Secrets
+# Google OAuth & Pickle files - NEVER COMMIT
 gmail/credentials.json
 gmail/token.pickle
 gmail/*.json
 gmail/*.pickle
+
+# Environment variables
+.env

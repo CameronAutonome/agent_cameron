@@ -18,3 +18,5 @@ server/.env
 runs/*
 !runs/.gitkeep
 agents/.backup/
+# Or be more specific (recommended):
+gmail/*.json

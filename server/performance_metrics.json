@@ -1,0 +1,1128 @@
+{
+  "routing_accuracy": {
+    "total_tasks": 151,
+    "successful_routes": 0,
+    "failed_routes": 0,
+    "accuracy_by_task_type": {
+      "general": {
+        "attempts": 14,
+        "successes": 0
+      },
+      "scout": {
+        "attempts": 17,
+        "successes": 0
+      },
+      "notification": {
+        "attempts": 4,
+        "successes": 0
+      },
+      "content_creation": {
+        "attempts": 2,
+        "successes": 0
+      },
+      "analysis": {
+        "attempts": 86,
+        "successes": 0
+      },
+      "research": {
+        "attempts": 28,
+        "successes": 0
+      }
+    }
+  },
+  "task_performance": {
+    "completion_times": [
+      {
+        "task_id": "53321d765fcd4c23a57a9cec0c6c507b",
+        "workflow": "orchestrator",
+        "completion_time": 6.017919540405273,
+        "success": true,
+        "timestamp": "2026-05-13T07:44:11.785580"
+      },
+      {
+        "task_id": "79193b3a85e64e76b326eaa4ad031a7c",
+        "workflow": "orchestrator",
+        "completion_time": 6.234014987945557,
+        "success": true,
+        "timestamp": "2026-05-13T07:47:06.722392"
+      },
+      {
+        "task_id": "1121d09daf974c4f89eeead59ea32c61",
+        "workflow": "orchestrator",
+        "completion_time": 18.357789754867554,
+        "success": true,
+        "timestamp": "2026-05-13T07:48:45.071139"
+      },
+      {
+        "task_id": "f5c34db87cae44d5b0d884221863be9e",
+        "workflow": "orchestrator",
+        "completion_time": 6.194778680801392,
+        "success": true,
+        "timestamp": "2026-05-13T07:49:54.465364"
+      },
+      {
+        "task_id": "bd11f48ad93042978101dad4a56f8ab5",
+        "workflow": "orchestrator",
+        "completion_time": 6.473195791244507,
+        "success": true,
+        "timestamp": "2026-05-13T07:51:33.304009"
+      },
+      {
+        "task_id": "0c8012b8d971428fbc63a7496b854837",
+        "workflow": "orchestrator",
+        "completion_time": 7.110246181488037,
+        "success": true,
+        "timestamp": "2026-05-13T07:53:44.003487"
+      },
+      {
+        "task_id": "d4a01459355a41fbb53c0c7e2ac9c74b",
+        "workflow": "orchestrator",
+        "completion_time": 6.079085350036621,
+        "success": true,
+        "timestamp": "2026-05-13T07:58:47.445551"
+      },
+      {
+        "task_id": "fb856dd00b61414ca0a172b248187b69",
+        "workflow": "orchestrator",
+        "completion_time": 9.537801504135132,
+        "success": true,
+        "timestamp": "2026-05-13T08:00:33.443474"
+      },
+      {
+        "task_id": "6b614fee05484f59b04f0b77e535172d",
+        "workflow": "orchestrator",
+        "completion_time": 6.413460731506348,
+        "success": true,
+        "timestamp": "2026-05-13T08:02:11.295607"
+      },
+      {
+        "task_id": "5a9aea47261141589ed44eee383174e8",
+        "workflow": "notifier",
+        "completion_time": 9.19406247138977,
+        "success": true,
+        "timestamp": "2026-05-13T08:11:57.615548"
+      },
+      {
+        "task_id": "530e1b78207140f3b80e7d917f5d487c",
+        "workflow": "notifier",
+        "completion_time": 6.17135763168335,
+        "success": true,
+        "timestamp": "2026-05-13T08:16:15.465361"
+      },
+      {
+        "task_id": "a7ced59ddabe41e3936273fd850a0cd8",
+        "workflow": "notifier",
+        "completion_time": 9.295822858810425,
+        "success": true,
+        "timestamp": "2026-05-13T08:27:56.854622"
+      },
+      {
+        "task_id": "a985b13b5cea4cb59e3de086191e72c2",
+        "workflow": "notifier",
+        "completion_time": 5.55840277671814,
+        "success": true,
+        "timestamp": "2026-05-13T08:36:54.924544"
+      },
+      {
+        "task_id": "7e764a5e73fe430a827acf120e7fd53f",
+        "workflow": "orchestrator",
+        "completion_time": 6.063537836074829,
+        "success": true,
+        "timestamp": "2026-05-13T08:48:20.522963"
+      },
+      {
+        "task_id": "71f0dd7e997b462fa49f7554edf65aa5",
+        "workflow": "scout",
+        "completion_time": 5.155060768127441,
+        "success": true,
+        "timestamp": "2026-05-13T08:55:35.574529"
+      },
+      {
+        "task_id": "5929d524f1e94322ad3c06b43ec15f9f",
+        "workflow": "scout",
+        "completion_time": 7.988740682601929,
+        "success": true,
+        "timestamp": "2026-05-13T08:58:15.731723"
+      },
+      {
+        "task_id": "test_run_123",
+        "workflow": "scout",
+        "completion_time": 2.47955322265625e-05,
+        "success": true,
+        "timestamp": "2026-05-13T08:59:43.697500"
+      },
+      {
+        "task_id": "test_run_123",
+        "workflow": "scout",
+        "completion_time": 2.4557113647460938e-05,
+        "success": true,
+        "timestamp": "2026-05-13T09:00:03.209808"
+      },
+      {
+        "task_id": "2d236848f93b4f6d84ea9b5de3d698d6",
+        "workflow": "scout",
+        "completion_time": 15.358989953994751,
+        "success": true,
+        "timestamp": "2026-05-13T09:11:06.834532"
+      },
+      {
+        "task_id": "c71b87eb34434b1fba7bc59c6629244d",
+        "workflow": "scout",
+        "completion_time": 15.887431383132935,
+        "success": true,
+        "timestamp": "2026-05-13T09:16:15.816379"
+      },
+      {
+        "task_id": "fa809082f83c42709527a15be7b9525e",
+        "workflow": "scout",
+        "completion_time": 5.709506034851074,
+        "success": true,
+        "timestamp": "2026-05-13T09:32:35.329068"
+      },
+      {
+        "task_id": "232305effaca47449e7e6726a5d761f7",
+        "workflow": "scout",
+        "completion_time": 5.538085460662842,
+        "success": true,
+        "timestamp": "2026-05-13T09:44:00.308777"
+      },
+      {
+        "task_id": "580b137f5d2c4c3ca0d32a4cb683e0cf",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.6707236766815186,
+        "success": true,
+        "timestamp": "2026-05-13T21:14:38.611195"
+      },
+      {
+        "task_id": "21dc21c551ef44cb9bd7b2add8b68161",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.345542669296265,
+        "success": true,
+        "timestamp": "2026-05-14T08:19:54.550691"
+      },
+      {
+        "task_id": "a3e944a30e654df2a595875b6340737b",
+        "workflow": "nostra_oracle",
+        "completion_time": 5.457948684692383,
+        "success": true,
+        "timestamp": "2026-05-14T12:41:59.541048"
+      },
+      {
+        "task_id": "1e0e2dc5516843d9b735cf29f80aca59",
+        "workflow": "scout",
+        "completion_time": 5.121191501617432,
+        "success": true,
+        "timestamp": "2026-05-14T12:52:10.909167"
+      },
+      {
+        "task_id": "00d2814b8d7242d38e083b0dc8c9a2cb",
+        "workflow": "scout",
+        "completion_time": 5.970997095108032,
+        "success": true,
+        "timestamp": "2026-05-14T13:27:53.419283"
+      },
+      {
+        "task_id": "556b510766544a89be95f74ba3abb144",
+        "workflow": "scout",
+        "completion_time": 5.988651275634766,
+        "success": true,
+        "timestamp": "2026-05-14T13:42:35.611535"
+      },
+      {
+        "task_id": "0aaa5a6afc4745dabcc4e22e16fc0078",
+        "workflow": "orchestrator",
+        "completion_time": 18.43874764442444,
+        "success": true,
+        "timestamp": "2026-05-14T15:58:31.632958"
+      },
+      {
+        "task_id": "ac6e463ac0554f6f896f521545dec2ff",
+        "workflow": "nostra_oracle",
+        "completion_time": 5.765106916427612,
+        "success": true,
+        "timestamp": "2026-05-14T16:57:43.244414"
+      },
+      {
+        "task_id": "2efd59453a024de3882d0e8faed7d2f1",
+        "workflow": "nostra_oracle",
+        "completion_time": 283.25482845306396,
+        "success": true,
+        "timestamp": "2026-05-14T17:14:43.237297"
+      },
+      {
+        "task_id": "0eccb67e199f42cc8c27516abaf8d60f",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.614082098007202,
+        "success": true,
+        "timestamp": "2026-05-15T14:28:52.356271"
+      },
+      {
+        "task_id": "21f8f6a915f847ecaff773811608c7c0",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.509453535079956,
+        "success": true,
+        "timestamp": "2026-05-15T14:37:02.901646"
+      },
+      {
+        "task_id": "a05e5b50ec06479d97b1314313134ebe",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.652804374694824,
+        "success": true,
+        "timestamp": "2026-05-15T14:38:26.634635"
+      },
+      {
+        "task_id": "8aa2744ff0fa4396b97596f0515cb083",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.21854829788208,
+        "success": true,
+        "timestamp": "2026-05-15T14:41:39.093373"
+      },
+      {
+        "task_id": "24f905ca6ab744b78c477a31a5cb40a5",
+        "workflow": "nostra_oracle",
+        "completion_time": 36.41722536087036,
+        "success": true,
+        "timestamp": "2026-05-15T14:43:50.452989"
+      },
+      {
+        "task_id": "55476c411f824bde8b80f728169f469b",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.411187410354614,
+        "success": true,
+        "timestamp": "2026-05-15T14:44:45.352712"
+      },
+      {
+        "task_id": "22fb3f547ad041398f910ae981f53036",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.133804798126221,
+        "success": true,
+        "timestamp": "2026-05-15T15:06:59.990808"
+      },
+      {
+        "task_id": "5b0cb8387bbc42d09acc99d0f3cb49c3",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.387018442153931,
+        "success": true,
+        "timestamp": "2026-05-15T15:07:50.793383"
+      },
+      {
+        "task_id": "43952b9cc3b54b839dd146e43b6fc80a",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.549362421035767,
+        "success": true,
+        "timestamp": "2026-05-15T16:28:52.885929"
+      },
+      {
+        "task_id": "5406a287751f4f2f95997db34e16b7c8",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.23769235610962,
+        "success": true,
+        "timestamp": "2026-05-15T16:29:34.431204"
+      },
+      {
+        "task_id": "d688443db8c24ab9a1b6ace80b49d8d3",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.684066534042358,
+        "success": true,
+        "timestamp": "2026-05-15T16:31:59.499653"
+      },
+      {
+        "task_id": "b41f3cde04ae4dccb2585423269cec80",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.918400049209595,
+        "success": true,
+        "timestamp": "2026-05-15T16:33:29.589703"
+      },
+      {
+        "task_id": "610f829970be49c5bd80523a95b6b14a",
+        "workflow": "nostra_oracle",
+        "completion_time": 16.294394731521606,
+        "success": true,
+        "timestamp": "2026-05-15T16:44:15.332698"
+      },
+      {
+        "task_id": "0e427f13654449189da0ca0ea7b71815",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.734013319015503,
+        "success": true,
+        "timestamp": "2026-05-15T16:45:12.313124"
+      },
+      {
+        "task_id": "3b2f1b64baa74bbda17e8dd1ee60a097",
+        "workflow": "orchestrator",
+        "completion_time": 25.31318736076355,
+        "success": true,
+        "timestamp": "2026-05-15T16:46:11.483402"
+      },
+      {
+        "task_id": "b8cc646ee62d4460b3072fad40b433e7",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.601262807846069,
+        "success": true,
+        "timestamp": "2026-05-15T16:46:47.615124"
+      },
+      {
+        "task_id": "6b9b37c48d4c42408763d8e3d0852e1b",
+        "workflow": "nostra_oracle",
+        "completion_time": 20.369808197021484,
+        "success": true,
+        "timestamp": "2026-05-15T16:48:03.206036"
+      },
+      {
+        "task_id": "6d4f49f005424d4cba2ba9cdd9935b25",
+        "workflow": "orchestrator",
+        "completion_time": 6.4233410358428955,
+        "success": true,
+        "timestamp": "2026-05-15T16:49:01.034365"
+      },
+      {
+        "task_id": "1d43f7480fa9415f829eb93c58c6b789",
+        "workflow": "orchestrator",
+        "completion_time": 14.484333038330078,
+        "success": true,
+        "timestamp": "2026-05-15T16:49:24.180449"
+      },
+      {
+        "task_id": "7b3674e96659480a985ccdabfb566c74",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.57815933227539,
+        "success": true,
+        "timestamp": "2026-05-15T17:32:49.858279"
+      },
+      {
+        "task_id": "0984c8ee4d424fcf9e8b2c7dd51a4b05",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.6442155838012695,
+        "success": true,
+        "timestamp": "2026-05-15T17:33:40.649379"
+      },
+      {
+        "task_id": "56882dab49d948d383dcba0a7d1c648c",
+        "workflow": "orchestrator",
+        "completion_time": 9.016703128814697,
+        "success": true,
+        "timestamp": "2026-05-15T17:34:28.328658"
+      },
+      {
+        "task_id": "55858e663abb49e88dcadbb7e0c3b479",
+        "workflow": "orchestrator",
+        "completion_time": 8.141578912734985,
+        "success": true,
+        "timestamp": "2026-05-15T17:34:50.811949"
+      },
+      {
+        "task_id": "efe54d26ed154bafb38892e84808ae2b",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.363635778427124,
+        "success": true,
+        "timestamp": "2026-05-15T17:40:55.500559"
+      },
+      {
+        "task_id": "7648b59ede3b42c99087ae6338f7968d",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.707302570343018,
+        "success": true,
+        "timestamp": "2026-05-15T17:41:52.507819"
+      },
+      {
+        "task_id": "537452ac5ce5468fb91b50ee4f32afdf",
+        "workflow": "orchestrator",
+        "completion_time": 21.483620405197144,
+        "success": true,
+        "timestamp": "2026-05-15T17:43:52.085174"
+      },
+      {
+        "task_id": "c8ba5eeaffe34c7c8c0e8be596ee8980",
+        "workflow": "orchestrator",
+        "completion_time": 19.135986328125,
+        "success": true,
+        "timestamp": "2026-05-15T17:44:35.641436"
+      },
+      {
+        "task_id": "ca4ccb91aabb4cf2ac17671a3ca1abe9",
+        "workflow": "nostra_oracle",
+        "completion_time": 10.930108308792114,
+        "success": true,
+        "timestamp": "2026-05-15T17:46:42.098941"
+      },
+      {
+        "task_id": "a5c180efa7d0428082a1b836ea00c08f",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.81284236907959,
+        "success": true,
+        "timestamp": "2026-05-15T17:48:11.608196"
+      },
+      {
+        "task_id": "8355a65472254ec0b562989bb66c8151",
+        "workflow": "nostra_oracle",
+        "completion_time": 10.37502145767212,
+        "success": true,
+        "timestamp": "2026-05-15T17:53:33.245253"
+      },
+      {
+        "task_id": "d566de201fd446949cde00445984dc46",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.657898902893066,
+        "success": true,
+        "timestamp": "2026-05-15T17:56:04.244433"
+      },
+      {
+        "task_id": "9112cb6e104f452f9c42260d7ffca164",
+        "workflow": "nostra_oracle",
+        "completion_time": 16.767412185668945,
+        "success": true,
+        "timestamp": "2026-05-15T18:15:09.899370"
+      },
+      {
+        "task_id": "a46f2eecf8d04b7f8fe5ba7cf79b2d4f",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.715667486190796,
+        "success": true,
+        "timestamp": "2026-05-15T18:17:53.850828"
+      },
+      {
+        "task_id": "01068437164c44b79ccc353d73987392",
+        "workflow": "nostra_oracle",
+        "completion_time": 72.64260292053223,
+        "success": true,
+        "timestamp": "2026-05-15T18:33:39.640847"
+      },
+      {
+        "task_id": "d183cfc7fa61447cbfeb7f8d38f78605",
+        "workflow": "nostra_oracle",
+        "completion_time": 43.247857332229614,
+        "success": true,
+        "timestamp": "2026-05-15T18:36:19.056851"
+      },
+      {
+        "task_id": "04364c5de5a54ed7973ed676fe887489",
+        "workflow": "orchestrator",
+        "completion_time": 34.841707706451416,
+        "success": true,
+        "timestamp": "2026-05-15T18:39:34.431420"
+      },
+      {
+        "task_id": "3620f8b743b9426ea049cb743f88d632",
+        "workflow": "orchestrator",
+        "completion_time": 66.08093929290771,
+        "success": true,
+        "timestamp": "2026-05-15T18:40:57.778729"
+      },
+      {
+        "task_id": "80f29c21796c4e2e98b91b21d59c5325",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.890846729278564,
+        "success": true,
+        "timestamp": "2026-05-15T18:51:18.760262"
+      },
+      {
+        "task_id": "d0bf11b13c94484c9e2e88d0a24d7961",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.600996255874634,
+        "success": true,
+        "timestamp": "2026-05-15T19:04:19.479186"
+      },
+      {
+        "task_id": "1e03f9d88263466cb9675fb7b0bc2073",
+        "workflow": "orchestrator",
+        "completion_time": 6.694854974746704,
+        "success": true,
+        "timestamp": "2026-05-15T19:04:59.286646"
+      },
+      {
+        "task_id": "d8760f0165824457a1fe34b5b23c3a9d",
+        "workflow": "orchestrator",
+        "completion_time": 6.542880296707153,
+        "success": true,
+        "timestamp": "2026-05-15T19:05:14.746578"
+      },
+      {
+        "task_id": "e93db98c77cf46e0b9bf2adf471a74a5",
+        "workflow": "nostra_oracle",
+        "completion_time": 27.556035041809082,
+        "success": true,
+        "timestamp": "2026-05-15T20:26:29.827993"
+      },
+      {
+        "task_id": "68a9f28461c24c4f9a2156920148c14a",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.907858848571777,
+        "success": true,
+        "timestamp": "2026-05-15T20:28:07.282554"
+      },
+      {
+        "task_id": "7e93c0849f40429abccdd33de5d443ad",
+        "workflow": "orchestrator",
+        "completion_time": 6.738833427429199,
+        "success": true,
+        "timestamp": "2026-05-15T20:28:57.821870"
+      },
+      {
+        "task_id": "2531909cb706422d9200bd4fe7d964f8",
+        "workflow": "orchestrator",
+        "completion_time": 6.532360792160034,
+        "success": true,
+        "timestamp": "2026-05-15T20:29:14.393040"
+      },
+      {
+        "task_id": "0c69ccc5bede4e93a39b8750bdf66171",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.361826419830322,
+        "success": true,
+        "timestamp": "2026-05-15T21:11:58.135771"
+      },
+      {
+        "task_id": "87a88748643a4b4ea2c202cd2fc4365f",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.90069580078125,
+        "success": true,
+        "timestamp": "2026-05-15T21:16:51.111830"
+      },
+      {
+        "task_id": "8cfafbbdf8114f19a2855be9adb68682",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.370518684387207,
+        "success": true,
+        "timestamp": "2026-05-15T21:17:38.223642"
+      },
+      {
+        "task_id": "3e544511d50649b0adb04a43a24ed429",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.081256628036499,
+        "success": true,
+        "timestamp": "2026-05-15T21:18:57.136045"
+      },
+      {
+        "task_id": "6f63cdd3e932434481fd4eb64bfbcca9",
+        "workflow": "orchestrator",
+        "completion_time": 9.651792049407959,
+        "success": true,
+        "timestamp": "2026-05-15T21:19:13.077745"
+      },
+      {
+        "task_id": "31271b9011ba499baf22b5b26f563bd9",
+        "workflow": "orchestrator",
+        "completion_time": 7.172843933105469,
+        "success": true,
+        "timestamp": "2026-05-15T21:19:40.450664"
+      },
+      {
+        "task_id": "756ac0145662436f9fd09e15b481c0cb",
+        "workflow": "orchestrator",
+        "completion_time": 6.155317783355713,
+        "success": true,
+        "timestamp": "2026-05-15T21:20:01.836298"
+      },
+      {
+        "task_id": "6703012a4d454d5cafa1e0e494ed6129",
+        "workflow": "nostra_oracle",
+        "completion_time": 30.045526027679443,
+        "success": true,
+        "timestamp": "2026-05-15T22:04:40.873089"
+      },
+      {
+        "task_id": "a839781a1aff4f5a865f508eae1634d5",
+        "workflow": "nostra_oracle",
+        "completion_time": 20.85865545272827,
+        "success": true,
+        "timestamp": "2026-05-15T22:05:34.361406"
+      },
+      {
+        "task_id": "74bc7e48e91a453ea80d20dc660ec788",
+        "workflow": "nostra_oracle",
+        "completion_time": 29.192541360855103,
+        "success": true,
+        "timestamp": "2026-05-15T22:18:14.196557"
+      },
+      {
+        "task_id": "40d59eba888c4b669c14a3c03530ce8f",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.478124380111694,
+        "success": true,
+        "timestamp": "2026-05-15T22:18:54.899002"
+      },
+      {
+        "task_id": "6d56f912d634477ab696b54515c07100",
+        "workflow": "nostra_oracle",
+        "completion_time": 25.154324054718018,
+        "success": true,
+        "timestamp": "2026-05-15T22:22:51.111826"
+      },
+      {
+        "task_id": "a18461d2d8134d328875fe7fc19ad0b6",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.7869672775268555,
+        "success": true,
+        "timestamp": "2026-05-15T22:23:35.372846"
+      },
+      {
+        "task_id": "60eca54e28264b129fd05293e637dc9e",
+        "workflow": "nostra_oracle",
+        "completion_time": 23.153443574905396,
+        "success": true,
+        "timestamp": "2026-05-15T22:30:10.418427"
+      },
+      {
+        "task_id": "bfaee13744c148b9bf196796d6f3346b",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.066592693328857,
+        "success": true,
+        "timestamp": "2026-05-15T22:37:03.776184"
+      },
+      {
+        "task_id": "1b9464ffa15746b5b40eaac10d4dbcfc",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.734870195388794,
+        "success": true,
+        "timestamp": "2026-05-15T22:38:14.063973"
+      },
+      {
+        "task_id": "e7034c8bf14142268b2127203a401d15",
+        "workflow": "nostra_oracle",
+        "completion_time": 13.307119131088257,
+        "success": true,
+        "timestamp": "2026-05-15T22:41:11.233095"
+      },
+      {
+        "task_id": "ce0b9a1796f041519bd11d73641d558c",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.41896104812622,
+        "success": true,
+        "timestamp": "2026-05-15T22:42:14.117195"
+      },
+      {
+        "task_id": "abb4db2d8f0142958d7d87c6f6356962",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.884777069091797,
+        "success": true,
+        "timestamp": "2026-05-15T22:45:44.241813"
+      },
+      {
+        "task_id": "25437b72efbe4b25b167d058488c5ca3",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.447862386703491,
+        "success": true,
+        "timestamp": "2026-05-15T22:46:29.866705"
+      },
+      {
+        "task_id": "def31730caf146978038c90ca427b99b",
+        "workflow": "nostra_oracle",
+        "completion_time": 10.075180053710938,
+        "success": true,
+        "timestamp": "2026-05-15T22:46:55.060317"
+      },
+      {
+        "task_id": "c6f1f13c0790474a84f380ea25918045",
+        "workflow": "nostra_oracle",
+        "completion_time": 62.68964958190918,
+        "success": true,
+        "timestamp": "2026-05-15T22:51:37.993502"
+      },
+      {
+        "task_id": "1fd58bdd0e8b45fdbc0dbb2317fe1093",
+        "workflow": "nostra_oracle",
+        "completion_time": 18.784582138061523,
+        "success": true,
+        "timestamp": "2026-05-15T22:52:06.724111"
+      },
+      {
+        "task_id": "9a198ce9e5374a069a9dc325f17bfc54",
+        "workflow": "nostra_oracle",
+        "completion_time": 14.588317155838013,
+        "success": true,
+        "timestamp": "2026-05-15T22:54:53.773864"
+      },
+      {
+        "task_id": "b7aaabbdb4974c8ea80c1a3dd9b9ddd1",
+        "workflow": "nostra_oracle",
+        "completion_time": 20.646854639053345,
+        "success": true,
+        "timestamp": "2026-05-15T22:56:12.478210"
+      },
+      {
+        "task_id": "6b81d96882bb417297ddbcceda00992a",
+        "workflow": "nostra_oracle",
+        "completion_time": 20.010914087295532,
+        "success": true,
+        "timestamp": "2026-05-15T22:57:59.687340"
+      },
+      {
+        "task_id": "c86507a0de2844d39d4c38bc59046761",
+        "workflow": "nostra_oracle",
+        "completion_time": 14.635190725326538,
+        "success": true,
+        "timestamp": "2026-05-15T22:59:06.258384"
+      },
+      {
+        "task_id": "a6908cec80cc4052ba3f8d977a14dc20",
+        "workflow": "orchestrator",
+        "completion_time": 9.599961042404175,
+        "success": true,
+        "timestamp": "2026-05-15T22:59:20.630610"
+      },
+      {
+        "task_id": "4e70f726255d47a6b818013a2395ad33",
+        "workflow": "orchestrator",
+        "completion_time": 6.2586352825164795,
+        "success": true,
+        "timestamp": "2026-05-15T22:59:45.353436"
+      },
+      {
+        "task_id": "e7c52e42b837421e912bc339ed046051",
+        "workflow": "orchestrator",
+        "completion_time": 14.04607081413269,
+        "success": true,
+        "timestamp": "2026-05-15T23:00:17.961802"
+      },
+      {
+        "task_id": "7026b2c7f70c445c9ff13b586aa71602",
+        "workflow": "nostra_oracle",
+        "completion_time": 31.436399221420288,
+        "success": true,
+        "timestamp": "2026-05-15T23:01:08.291921"
+      },
+      {
+        "task_id": "1bd8c303b5584eb7b6a50fee5e422be8",
+        "workflow": "nostra_oracle",
+        "completion_time": 8.683568239212036,
+        "success": true,
+        "timestamp": "2026-05-15T23:01:59.468154"
+      },
+      {
+        "task_id": "11c55e616d224310962ea1ba0fdd1c29",
+        "workflow": "orchestrator",
+        "completion_time": 6.556553363800049,
+        "success": true,
+        "timestamp": "2026-05-15T23:03:27.413954"
+      },
+      {
+        "task_id": "e44a51c00fa8405eb1ffa6d12e7548d4",
+        "workflow": "nostra_oracle",
+        "completion_time": 7.647307872772217,
+        "success": true,
+        "timestamp": "2026-05-15T23:03:46.598198"
+      },
+      {
+        "task_id": "e14e8530dafe4b7eac5646535b5003b9",
+        "workflow": "nostra_oracle",
+        "completion_time": 5.8018951416015625,
+        "success": true,
+        "timestamp": "2026-05-15T23:04:22.434229"
+      },
+      {
+        "task_id": "6b5841cebf6e4eaca8db66123912dba7",
+        "workflow": "orchestrator",
+        "completion_time": 8.285601139068604,
+        "success": true,
+        "timestamp": "2026-05-15T23:05:04.657165"
+      },
+      {
+        "task_id": "03032a7c835748ccb6c0d9761d47c84e",
+        "workflow": "orchestrator",
+        "completion_time": 6.323125839233398,
+        "success": true,
+        "timestamp": "2026-05-15T23:05:20.797105"
+      },
+      {
+        "task_id": "95b83cf2d4cb42f890250ab4d6d0258d",
+        "workflow": "nostra_oracle",
+        "completion_time": 13.603989601135254,
+        "success": true,
+        "timestamp": "2026-05-15T23:08:51.876969"
+      },
+      {
+        "task_id": "6a6b621360a74d9db1d007532df07421",
+        "workflow": "nostra_oracle",
+        "completion_time": 172.3458046913147,
+        "success": true,
+        "timestamp": "2026-05-15T23:15:06.026395"
+      },
+      {
+        "task_id": "748bbd5d7be447e09067fd62043e4414",
+        "workflow": "nostra_oracle",
+        "completion_time": 25.68012261390686,
+        "success": true,
+        "timestamp": "2026-05-15T23:15:37.988206"
+      },
+      {
+        "task_id": "43e93939860e437cbabac7a7ed68ef97",
+        "workflow": "orchestrator",
+        "completion_time": 6.980494976043701,
+        "success": true,
+        "timestamp": "2026-05-15T23:19:54.887248"
+      },
+      {
+        "task_id": "babe32bac4e44f18a11f123224a6372a",
+        "workflow": "orchestrator",
+        "completion_time": 7.160823106765747,
+        "success": true,
+        "timestamp": "2026-05-15T23:20:09.879114"
+      },
+      {
+        "task_id": "735ee95868f543988d078398fe98e958",
+        "workflow": "nostra_oracle",
+        "completion_time": 22.933722496032715,
+        "success": true,
+        "timestamp": "2026-05-15T23:22:27.994663"
+      },
+      {
+        "task_id": "b2407f66e406451db0b5ffb43d9d09d7",
+        "workflow": "orchestrator",
+        "completion_time": 9.231271266937256,
+        "success": true,
+        "timestamp": "2026-05-15T23:24:48.932988"
+      },
+      {
+        "task_id": "97b8a101e5f64f728b06b8c706b2bd68",
+        "workflow": "orchestrator",
+        "completion_time": 6.386984825134277,
+        "success": true,
+        "timestamp": "2026-05-15T23:25:03.639965"
+      },
+      {
+        "task_id": "348358110d27465a875579967d8b17f6",
+        "workflow": "nostra_oracle",
+        "completion_time": 6.424845457077026,
+        "success": true,
+        "timestamp": "2026-05-15T23:48:43.645247"
+      },
+      {
+        "task_id": "78d4a0a9331047c3b603c3393b946158",
+        "workflow": "nostra_oracle",
+        "completion_time": 11.308908700942993,
+        "success": true,
+        "timestamp": "2026-05-15T23:49:44.430830"
+      },
+      {
+        "task_id": "72ed2ee18d404b75a8223b33167d7142",
+        "workflow": "orchestrator",
+        "completion_time": 12.456703662872314,
+        "success": true,
+        "timestamp": "2026-05-15T23:50:51.300457"
+      },
+      {
+        "task_id": "86229474704e4ea784939e6e6e194dcc",
+        "workflow": "orchestrator",
+        "completion_time": 12.16705060005188,
+        "success": true,
+        "timestamp": "2026-05-15T23:51:11.708989"
+      },
+      {
+        "task_id": "caa053254a9c4a01a82c296c5edf42e1",
+        "workflow": "flexible_mission_control",
+        "completion_time": 9.20025110244751,
+        "success": true,
+        "timestamp": "2026-05-15T23:59:09.349926"
+      },
+      {
+        "task_id": "c612f199a68448e691a04671f15c8f2b",
+        "workflow": "flexible_mission_control",
+        "completion_time": 4.9320855140686035,
+        "success": true,
+        "timestamp": "2026-05-15T23:59:19.747934"
+      },
+      {
+        "task_id": "511b5b02792d464daffd4ef30d39aa22",
+        "workflow": "flexible_mission_control",
+        "completion_time": 7.779973983764648,
+        "success": true,
+        "timestamp": "2026-05-15T23:59:56.951739"
+      },
+      {
+        "task_id": "0541e906d199477f9ae56f7268dba8d4",
+        "workflow": "orchestrator",
+        "completion_time": 9.154267311096191,
+        "success": true,
+        "timestamp": "2026-05-16T12:21:46.380124"
+      },
+      {
+        "task_id": "08030e412f6e4b9bbfb50c5487bbaa46",
+        "workflow": "orchestrator",
+        "completion_time": 9.982527256011963,
+        "success": true,
+        "timestamp": "2026-05-16T12:22:01.765588"
+      },
+      {
+        "task_id": "343bd1031c87461da25cf6ec901fb028",
+        "workflow": "orchestrator",
+        "completion_time": 6.234511375427246,
+        "success": true,
+        "timestamp": "2026-05-16T12:32:48.720640"
+      },
+      {
+        "task_id": "48e0369883ee4521b8de302dc9e24e6d",
+        "workflow": "orchestrator",
+        "completion_time": 5.640062570571899,
+        "success": true,
+        "timestamp": "2026-05-16T12:33:00.198587"
+      },
+      {
+        "task_id": "3f29defc1d3e41cfb1724804a0cea3fb",
+        "workflow": "nostra_oracle",
+        "completion_time": 16.512967348098755,
+        "success": true,
+        "timestamp": "2026-05-17T08:00:16.705747"
+      },
+      {
+        "task_id": "786fc46c41404df98f50f728a4e9e080",
+        "workflow": "nostra_oracle",
+        "completion_time": 39.77586627006531,
+        "success": true,
+        "timestamp": "2026-05-17T19:00:50.937351"
+      },
+      {
+        "task_id": "e258027298194384a062ca919dcc5789",
+        "workflow": "flexible_mission_control",
+        "completion_time": 56.126873254776,
+        "success": true,
+        "timestamp": "2026-05-17T23:59:56.248955"
+      },
+      {
+        "task_id": "3fa25b9abc3c4723a4879e4379e69552",
+        "workflow": "nostra_oracle",
+        "completion_time": 34.57628917694092,
+        "success": true,
+        "timestamp": "2026-05-18T08:00:34.726124"
+      },
+      {
+        "task_id": "d05beced1aad4f2da50bb4db6133ab8c",
+        "workflow": "nostra_oracle",
+        "completion_time": 9.19469666481018,
+        "success": true,
+        "timestamp": "2026-05-18T09:05:52.553489"
+      },
+      {
+        "task_id": "16462834a229411da819fe6031778017",
+        "workflow": "nostra_oracle",
+        "completion_time": 29.386709213256836,
+        "success": true,
+        "timestamp": "2026-05-18T09:12:45.765211"
+      },
+      {
+        "task_id": "c24c7f09495d4e25ba47ac4220b14191",
+        "workflow": "nostra_oracle",
+        "completion_time": 48.36767268180847,
+        "success": true,
+        "timestamp": "2026-05-18T10:53:48.355302"
+      },
+      {
+        "task_id": "df42506f82734ac797f6de5daf5462bf",
+        "workflow": "nostra_oracle",
+        "completion_time": 12.09146237373352,
+        "success": true,
+        "timestamp": "2026-05-18T10:55:59.787522"
+      },
+      {
+        "task_id": "60054fbae3e04030952064bc15834832",
+        "workflow": "nostra_oracle",
+        "completion_time": 33.93953609466553,
+        "success": true,
+        "timestamp": "2026-05-18T10:56:49.367126"
+      },
+      {
+        "task_id": "ebeee72940a048d39369c6d12259d829",
+        "workflow": "nostra_oracle",
+        "completion_time": 21.505855083465576,
+        "success": true,
+        "timestamp": "2026-05-18T10:58:17.467370"
+      },
+      {
+        "task_id": "241635541295444591f2008434a9c76b",
+        "workflow": "nostra_oracle",
+        "completion_time": 24.470176696777344,
+        "success": true,
+        "timestamp": "2026-05-18T11:36:54.529761"
+      },
+      {
+        "task_id": "0c1bad06f63c45e496403a9ed252c889",
+        "workflow": "nostra_oracle",
+        "completion_time": 12.840307712554932,
+        "success": true,
+        "timestamp": "2026-05-18T11:47:02.766365"
+      },
+      {
+        "task_id": "625c20c9bdde40d3bcd3e2ef9baf1058",
+        "workflow": "nostra_oracle",
+        "completion_time": 30.566328287124634,
+        "success": true,
+        "timestamp": "2026-05-18T11:50:12.820982"
+      },
+      {
+        "task_id": "95b63169b6d04fe3ad2fd136daf35367",
+        "workflow": "nostra_oracle",
+        "completion_time": 48.49638772010803,
+        "success": true,
+        "timestamp": "2026-05-18T11:51:19.785090"
+      },
+      {
+        "task_id": "64ac64c7ac1a48fc96558c0061a1ee13",
+        "workflow": "nostra_oracle",
+        "completion_time": 85.2907087802887,
+        "success": true,
+        "timestamp": "2026-05-18T11:53:09.572117"
+      },
+      {
+        "task_id": "53d1ba69ddfd464cbfa93259a3650bd6",
+        "workflow": "nostra_oracle",
+        "completion_time": 64.2073187828064,
+        "success": true,
+        "timestamp": "2026-05-18T11:57:48.783516"
+      },
+      {
+        "task_id": "441025a169ba4d6cbb1ab091d6226052",
+        "workflow": "nostra_oracle",
+        "completion_time": 50.26758098602295,
+        "success": true,
+        "timestamp": "2026-05-18T12:00:42.734461"
+      },
+      {
+        "task_id": "39f0521c0cbf4de1b29ab036786504e0",
+        "workflow": "nostra_oracle",
+        "completion_time": 28.196086406707764,
+        "success": true,
+        "timestamp": "2026-05-20T15:03:58.810732"
+      },
+      {
+        "task_id": "0f9ba7ccb28f460c9191cdfcaf989df7",
+        "workflow": "nostra_oracle",
+        "completion_time": 20.357117414474487,
+        "success": true,
+        "timestamp": "2026-05-20T15:05:10.916762"
+      }
+    ],
+    "success_rates": {
+      "orchestrator": {
+        "attempts": 43,
+        "successes": 43
+      },
+      "notifier": {
+        "attempts": 4,
+        "successes": 4
+      },
+      "scout": {
+        "attempts": 11,
+        "successes": 11
+      },
+      "nostra_oracle": {
+        "attempts": 89,
+        "successes": 89
+      },
+      "flexible_mission_control": {
+        "attempts": 4,
+        "successes": 4
+      }
+    },
+    "user_satisfaction": []
+  },
+  "agent_performance": {
+    "agent_usage": {},
+    "agent_success_rates": {},
+    "agent_efficiency": {}
+  },
+  "learning_data": {
+    "routing_patterns": [],
+    "successful_examples": [],
+    "failed_examples": []
+  },
+  "last_updated": "2026-05-20T15:05:10.916780"
+}

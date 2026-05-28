@@ -1,0 +1,425 @@
+{
+  "optimizations": [
+    {
+      "timestamp": "2026-05-13T07:47:00.480632",
+      "optimizations": [],
+      "opportunities_analyzed": 0
+    },
+    {
+      "timestamp": "2026-05-13T21:14:30.924097",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 2
+    },
+    {
+      "timestamp": "2026-05-14T08:19:45.189572",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 2
+    },
+    {
+      "timestamp": "2026-05-14T15:58:13.187963",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 2
+    },
+    {
+      "timestamp": "2026-05-15T14:28:45.543691",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 2
+    },
+    {
+      "timestamp": "2026-05-15T20:28:51.052467",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-16T12:21:37.191147",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-17T08:00:00.137945",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-17T19:00:11.098961",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-18T08:00:00.118161",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-20T15:03:30.591613",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "general",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "general",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve general routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "scout",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "scout",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve scout routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 0.0% to 15.0%"
+        },
+        {
+          "type": "routing_accuracy",
+          "target": "research",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "research",
+            "current_accuracy": 0.0,
+            "target_accuracy": 15.0
+          },
+          "expected_improvement": "Improve research routing accuracy from 0.0% to 15.0%"
+        }
+      ],
+      "opportunities_analyzed": 4
+    }
+  ],
+  "performance_trends": {},
+  "rule_adjustments": {},
+  "last_optimization": "2026-05-20T15:03:30.591628",
+  "optimization_count": 11
+}

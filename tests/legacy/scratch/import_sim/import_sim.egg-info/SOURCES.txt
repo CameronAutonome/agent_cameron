@@ -1,0 +1,8 @@
+pyproject.toml
+import_sim.egg-info/PKG-INFO
+import_sim.egg-info/SOURCES.txt
+import_sim.egg-info/dependency_links.txt
+import_sim.egg-info/top_level.txt
+package/__init__.py
+package/module_a.py
+package/module_b.py

@@ -1,0 +1,1 @@
+Signal: AI Service Operational Footprint\nSource: vendor@billing.com\nRelevance: Confirms active expenditure and operational reliance on external AI services.\nAction: Audit the specific service provider and usage metrics to determine the scale of AI integration.\nConfidence: High

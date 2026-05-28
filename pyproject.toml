@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cameron-system"
+version = "0.1.0"
+description = "Cameron's autonomous agent orchestration system"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "apscheduler",
+    "httpx",
+    "python-dotenv",
+]

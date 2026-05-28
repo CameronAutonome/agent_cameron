@@ -1,0 +1,96 @@
+{
+  "intent_patterns": {},
+  "workflow_success_patterns": {},
+  "routing_rules": {
+    "notifier": {
+      "keywords": [
+        "send",
+        "slack",
+        "message",
+        "saying",
+        "kangaroo"
+      ],
+      "confidence": 1.0,
+      "task_types": [
+        "notification"
+      ]
+    },
+    "orchestrator": {
+      "keywords": [
+        "what",
+        "uniform",
+        "bella",
+        "wear",
+        "monday"
+      ],
+      "confidence": 1.0,
+      "task_types": [
+        "general",
+        "research"
+      ]
+    },
+    "scout": {
+      "keywords": [
+        "retrieve",
+        "best",
+        "news",
+        "about",
+        "agentic"
+      ],
+      "confidence": 1.0,
+      "task_types": [
+        "scout"
+      ]
+    },
+    "nostra_oracle": {
+      "keywords": [
+        "data",
+        "c3q32",
+        "strict",
+        "context",
+        "nostradamus"
+      ],
+      "confidence": 1.0,
+      "task_types": [
+        "content_creation",
+        "analysis"
+      ]
+    },
+    "flexible_mission_control": {
+      "keywords": [
+        "review",
+        "update",
+        "today",
+        "logs",
+        "memory"
+      ],
+      "confidence": 1.0,
+      "task_types": []
+    }
+  },
+  "task_type_mapping": {
+    "notification": {
+      "notifier": 2
+    },
+    "scout": {
+      "orchestrator": 1,
+      "scout": 8,
+      "nostra_oracle": 2
+    },
+    "content_creation": {
+      "nostra_oracle": 2
+    },
+    "general": {
+      "nostra_oracle": 3,
+      "orchestrator": 5
+    },
+    "analysis": {
+      "nostra_oracle": 82,
+      "flexible_mission_control": 4
+    },
+    "research": {
+      "orchestrator": 28
+    }
+  },
+  "last_updated": "2026-05-20T15:05:10.921458"
+}

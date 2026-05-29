@@ -60,9 +60,9 @@ class KnowledgeAnchor:
             elif line.startswith("TIER: "): data["tier"] = line[6:].strip()
             elif line.startswith("DESCRIPTION: "): data["description"] = line[14:].strip()
             elif line.startswith("SOURCE: "): data["source"] = line[8:].strip()
-            elif line.startswith("CONFIDENCE: "): data["confidence"] = int(line[13:].strip())
+            elif line.startswith("CONFIDENCE: "): data["confidence"] = int(line[12:].strip())
             elif line.startswith("VERIFIED_DATE: "):
-                data["verified_date"] = datetime.strptime(line[16:].strip(), "%Y-%m-%d")
+                data["verified_date"] = datetime.strptime(line[15:].strip(), "%Y-%m-%d")
             elif line.startswith("EXPIRY_DATE: "):
                 data["expiry_date"] = datetime.strptime(line[14:].strip(), "%Y-%m-%d")
             elif line.startswith("CAUTION: "): data["caution"] = line[9:].strip()
@@ -126,12 +126,18 @@ class LearningSystem:
         self.index_file = repo_root / "memory" / "index.json"
         self.index = self._load_index()
 
+        # Semantic Layer
+        from server.semantic_classifier import SemanticIntentClassifier
+        self.classifier = SemanticIntentClassifier()
+
+
     def _load_patterns(self) -> Dict[str, Any]:
         if self.learning_file.exists():
             try:
                 with open(self.learning_file, 'r') as f:
                     return json.load(f)
-            except:
+            except (json.JSONDecodeError, IOError) as e:
+                logging.error(f"Failed to load learning patterns: {e}")
                 pass
         return {
             "intent_patterns": {},
@@ -185,7 +191,9 @@ class LearningSystem:
     def load_knowledge_anchor(self, key: str) -> Tuple[Optional[KnowledgeAnchor], bool]:
         """Loads an anchor and checks for staleness."""
         file_path = self.anchors_dir / f"LEARN-{key}.txt"
+        print(f"DEBUG: Loading anchor from: {file_path}")
         if not file_path.exists():
+            print(f"DEBUG: File not found: {file_path}")
             return None, False
 
         try:
@@ -208,10 +216,64 @@ class LearningSystem:
                 if today - anchor.verified_date > timedelta(days=180):
                     is_stale = True
 
+            print(f"DEBUG: Loaded {key} - Anchor: {anchor is not None}, Stale: {is_stale}")
             return anchor, is_stale
         except Exception as e:
             print(f"Error loading anchor {key}: {e}")
             return None, False
+
+    def search_knowledge_anchors(self, query: str, min_confidence: int = 7) -> List[KnowledgeAnchor]:
+        """
+        Searches for knowledge anchors that match the query.
+        Returns a list of high-confidence anchors sorted by confidence.
+        """
+        matches = []
+        query_lower = query.lower()
+        words = [w.strip(".,!?;:") for w in query_lower.split() if len(w) > 3]
+
+        print(f"S-DEBUG: Query: {query_lower} | Significant Words: {words}")
+        print(f"S-DEBUG: Index Keys: {list(self.index.keys())}")
+
+        for key in self.index:
+            print(f"S-DEBUG: Evaluating key: {key}")
+            anchor, is_stale = self.load_knowledge_anchor(key)
+            if not anchor:
+                print(f"S-DEBUG: Anchor {key} is None")
+                continue
+            if is_stale:
+                print(f"S-DEBUG: Anchor {key} is stale")
+                continue
+
+            print(f"S-DEBUG: Anchor {key} confidence: {anchor.confidence}")
+            if anchor.confidence < min_confidence:
+                print(f"S-DEBUG: Anchor {key} confidence too low")
+                continue
+
+            desc_lower = anchor.description.lower()
+            key_lower = anchor.key.lower()
+
+            if query_lower in desc_lower or query_lower in key_lower:
+                print(f"S-DEBUG: Full match found for {key}")
+                matches.append(anchor)
+                continue
+
+            if key_lower in query_lower:
+                print(f"S-DEBUG: Key match found for {key}")
+                matches.append(anchor)
+                continue
+
+            match_count = 0
+            for word in words:
+                if word in desc_lower or word in key_lower:
+                    print(f"S-DEBUG: Word '{word}' matched in {key}")
+                    match_count += 1
+
+            print(f"S-DEBUG: Total match count for {key}: {match_count}")
+            if match_count >= 2:
+                matches.append(anchor)
+
+        print(f"S-DEBUG: Final matches: {[m.key for m in matches]}")
+        return sorted(matches, key=lambda x: x.confidence, reverse=True)
 
     def prune_knowledge_base(self) -> List[str]:
         """Deletes anchors that are unused or low-confidence."""
@@ -339,9 +401,24 @@ class LearningSystem:
             if score > best_score:
                 best_score = score
                 best_workflow = workflow
-        if best_workflow is None:
-            best_workflow = self._default_routing(intent)
-            best_score = 0.5
+
+        # Semantic Fallback for Low Confidence
+        if best_score < 0.7:
+            task_type, conf, reason = self.classifier.simulate_classification(intent)
+
+            # Find best workflow for this task type from historical mapping
+            type_mappings = self.patterns["task_type_mapping"].get(task_type, {})
+            if type_mappings:
+                semantic_workflow = max(type_mappings, key=type_mappings.get)
+                if conf > best_score:
+                    best_workflow = semantic_workflow
+                    best_score = conf
+
+            # Final fallback if still no workflow found or score is very low
+            if best_workflow is None:
+                best_workflow = self._default_routing(intent)
+                best_score = 0.5
+
         confidence = min(best_score, 1.0)
         return best_workflow, confidence
 

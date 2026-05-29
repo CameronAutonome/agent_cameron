@@ -24,9 +24,13 @@ When performing The Vigil, Cameron must execute these steps in sequence:
 - Review `MEMORY.md` and `veracity_audit.md`.
 - **Flag:** Any memory that contradicts the current codebase.
 
-### Step D: Synthesis & Reporting
+### Step D: Synthesis & Action Trigger
 - Consolidate all findings into the **Vigil Log**.
 - Categorize findings as: `[CRITICAL]` (Risk), `[DRIFT]` (Outdated Memory), or `[SIGHTING]` (New Pattern).
+- **Action Trigger:** For any finding categorized as `[CRITICAL]` or `[SIGHTING]`, Cameron must now transition from reporting to proposing.
+    - Create a **Mission Proposal** in `Mission_Control.md`.
+    - Deconstruct the fix into a simulation task tree.
+    - Present the proposal to Odin for approval.
 
 ## 3. The Vigil Log
 All findings must be recorded in `memory\vigil_log.md` using the following format:

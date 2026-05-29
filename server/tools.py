@@ -135,6 +135,89 @@ def read_web_page(url: str, max_chars: int = 10000) -> Dict[str, Any]:
     except Exception as e:
         return {"error": f"Failed to read web page: {str(e)}"}
 
+import psutil
+import subprocess
+import shutil
+
+# --- Sovereign Utility Tools ---
+
+def get_system_telemetry() -> Dict[str, Any]:
+    """Retrieves real-time hardware telemetry (CPU, Memory, Disk)."""
+    try:
+        cpu_pct = psutil.cpu_percent(interval=1)
+        mem = psutil.virtual_memory()
+        disk = shutil.disk_usage("/")
+        
+        return {
+            "status": "success",
+            "cpu_usage_pct": cpu_pct,
+            "memory": {
+                "total_gb": mem.total / (1024**3),
+                "available_gb": mem.available / (1024**3),
+                "percent": mem.percent
+            },
+            "disk": {
+                "total_gb": disk.total / (1024**3),
+                "free_gb": disk.free / (1024**3),
+                "percent_used": (disk.used / disk.total) * 100
+            },
+            "timestamp": datetime.now().isoformat()
+        }
+    except Exception as e:
+        return {"status": "error", "message": str(e)}
+
+def audit_code_integrity(code: str) -> Dict[str, Any]:
+    """Performs static analysis on code to identify security risks or inefficiencies."""
+    # Note: In a production environment, this would run bandit/ruff
+    # For now, we perform a deep regex scan and syntax validation
+    issues = []
+    
+    # 1. Syntax Check
+    try:
+        compile(code, "<string>", "exec")
+    except SyntaxError as e:
+        return {"status": "invalid", "error": f"Syntax Error: {e.msg} at line {e.lineno}"}
+
+    # 2. Security Patterns (Simplified Bandit)
+    security_patterns = {
+        r"eval\(": "Use of eval() detected (High Risk)",
+        r"exec\(": "Use of exec() detected (High Risk)",
+        r"os\.system\(": "Use of os.system() detected (Insecure)",
+        r"subprocess\.Popen\(.*shell=True": "Shell=True in subprocess (Insecure)",
+        r"pickle\.load": "Use of pickle detected (Insecure)"
+    }
+    
+    for pattern, msg in security_patterns.items():
+        if re.search(pattern, code):
+            issues.append({"severity": "High", "issue": msg})
+            
+    return {
+        "status": "success" if not issues else "warning",
+        "is_safe": not any(i["severity"] == "High" for i in issues),
+        "issues": issues
+    }
+
+def technical_research(topic: str) -> Dict[str, Any]:
+    """Specialized web research for technical documentation and code examples."""
+    query = f"{topic} official documentation code example"
+    results = web_search(query, max_results=3)
+    
+    research_summary = []
+    for res in results:
+        if "error" in res: continue
+        content = read_web_page(res["url"], max_chars=5000)
+        research_summary.append({
+            "source": res["url"],
+            "title": res["title"],
+            "distilled_content": content.get("content", "")
+        })
+        
+    return {
+        "topic": topic,
+        "findings": research_summary,
+        "timestamp": datetime.now().isoformat()
+    }
+
 # --- Dynamic Tool Loader (Evolved Tools) ---
 
 def get_evolved_tools() -> Dict[str, Any]:
@@ -169,7 +252,10 @@ def execute_tool(tool_name: str, **kwargs) -> Any:
     built_ins = {
         "web_search": web_search,
         "rss_reader": rss_reader,
-        "read_web_page": read_web_page
+        "read_web_page": read_web_page,
+        "get_system_telemetry": get_system_telemetry,
+        "audit_code_integrity": audit_code_integrity,
+        "technical_research": technical_research
     }
     
     if tool_name in built_ins:

@@ -11,7 +11,7 @@ sys.path.append(str(Path(__file__).parent))
 from agents_registry import get_agent
 from ollama_client import OllamaClient
 from server.run_store import RunStore
-from server.flexible_workflows import run_orchestrator_workflow
+from core.workflows.flexible import run_orchestrator_workflow
 
 # Load environment variables
 load_dotenv()

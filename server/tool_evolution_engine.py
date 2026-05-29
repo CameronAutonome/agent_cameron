@@ -34,16 +34,20 @@ class ToolEvolutionEngine:
         self.run_store.append_log(run_id, f"Initiating evolution for tool: {tool_name}")
 
         try:
-            # 2. Generate the tool code using the Developer agent instructions
+            # 2. Generate the tool code
             code = self._generate_tool_code(tool_name, failed_args, context_prompt, run_id)
             if not code:
                 raise Exception("Failed to generate tool code")
 
-            # 3. Basic Safety Check (No destructive commands)
+            # 3. Basic Safety Check
             if self._is_unsafe(code):
                 raise Exception("Generated code failed safety audit (destructive commands detected)")
 
-            # 4. Save the tool
+            # 4. Verification Step (Sandbox Testing)
+            if not self._verify_tool(tool_name, code, failed_args, run_id):
+                raise Exception("Generated tool failed verification (test execution failed)")
+
+            # 5. Save the tool
             file_path = self.tools_evolved_dir / f"{tool_name}.py"
             file_path.write_text(code, encoding="utf-8")
             
@@ -59,11 +63,59 @@ class ToolEvolutionEngine:
             self.run_store.update_run(run_id, status="failed", error=str(e))
             return False
 
+    def _verify_tool(self, tool_name: str, code: str, args: Dict[str, Any], run_id: str) -> bool:
+        """Tests the tool in a sandbox environment before deployment."""
+        self.run_store.append_log(run_id, f"Verifying tool {tool_name}...")
+        
+        sandbox_file = self.repo_root / "server" / "tools_evolved" / f"test_{tool_name}.py"
+        test_code = f"""
+{code}
+
+if __name__ == "__main__":
+    try:
+        result = {tool_name}(**{json.dumps(args)})
+        print("SUCCESS")
+        print(f"RESULT: {{result}}")
+    except Exception as e:
+        print(f"ERROR: {{e}}")
+"""
+        sandbox_file.write_text(test_code, encoding="utf-8")
+        
+        try:
+            result = subprocess.run(
+                ["python", str(sandbox_file)],
+                capture_output=True, text=True, timeout=10
+            )
+            sandbox_file.unlink(missing_ok=True)
+            
+            if "SUCCESS" in result.stdout:
+                self.run_store.append_log(run_id, "Verification successful.")
+                return True
+            else:
+                self.run_store.append_log(run_id, f"Verification failed: {result.stdout} {result.stderr}")
+                return False
+        except Exception as e:
+            self.run_store.append_log(run_id, f"Verification crashed: {str(e)}")
+            return False
+
     def _generate_tool_code(self, tool_name: str, args: Dict[str, Any], context: str, run_id: str) -> Optional[str]:
-        """Uses LLM to generate the Python function for the tool."""
+        """Uses LLM to generate the Python function for the tool with technical research."""
+        from server.tools import technical_research
+        
         # Load developer instructions
         dev_inst_path = self.repo_root / "agents" / ".agent.developer.md"
         dev_instruction = dev_inst_path.read_text(encoding="utf-8") if dev_inst_path.exists() else "You are a Python developer."
+
+        # Proactive Research: If the context mentions a specific library, research it first
+        research_data = ""
+        if "library" in context.lower() or "module" in context.lower():
+            import re
+            match = re.search(r"library (\w+)|module (\w+)", context.lower())
+            lib_name = match.group(1) or match.group(2) if match else None
+            if lib_name:
+                self.run_store.append_log(run_id, f"Researching technical documentation for {lib_name}...")
+                research = technical_research(lib_name)
+                research_data = str(research.get("findings", []))
 
         prompt = f"""
 AUTONOMOUS TOOL EVOLUTION TASK
@@ -72,6 +124,7 @@ The tool does not exist.
 
 TASK: Write a robust Python function named '{tool_name}' that fulfills this requirement.
 CONTEXT: The user was trying to: {context}
+TECHNICAL RESEARCH: {research_data}
 
 CONSTRAINTS:
 1. The function name MUST be exactly '{tool_name}'.
@@ -97,6 +150,15 @@ OUTPUT: Generate ONLY the Python code block. No explanation.
         return None
 
     def _is_unsafe(self, code: str) -> bool:
-        """Simple blacklist check for safety."""
-        blacklist = ["os.remove", "os.rmdir", "shutil.rmtree", "subprocess.call(['rm'", "subprocess.run(['rm'"]
-        return any(cmd in code for cmd in blacklist)
+        """Uses static analysis to audit code integrity and safety."""
+        from server.tools import audit_code_integrity
+        audit = audit_code_integrity(code)
+        if audit["status"] == "invalid":
+            logger.error(f"Generated code has syntax errors: {audit['error']}")
+            return True
+            
+        if not audit["is_safe"]:
+            logger.warning(f"Generated code failed safety audit: {audit['issues']}")
+            return True
+            
+        return False

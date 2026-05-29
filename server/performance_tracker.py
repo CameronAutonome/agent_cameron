@@ -18,9 +18,10 @@ class PerformanceTracker:
             try:
                 with open(self.metrics_file, 'r') as f:
                     return json.load(f)
-            except:
+            except (json.JSONDecodeError, IOError) as e:
+                logging.error(f"Failed to load performance metrics: {e}")
                 pass
-        
+
         return {
             "routing_accuracy": {
                 "total_tasks": 0,

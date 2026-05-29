@@ -25,7 +25,7 @@ def main():
         # On Windows, we try to kill python.exe excluding the current process if possible
         # For simplicity, we kill all and then start a new one
         subprocess.run(["taskkill", "/IM", "python.exe", "/F"], capture_output=True)
-        subprocess.Popen(["cmd", "/c", "start_backend.bat"], cwd=str(repo_root), shell=True)
+        subprocess.Popen(["cmd", "/c", "start_backend.bat"], cwd=str(repo_root), shell=False)
     else:
         # Linux/Mac logic could go here
         pass

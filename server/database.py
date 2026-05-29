@@ -130,10 +130,31 @@ class PerformanceMetric(Base):
     value = Column(Text, nullable=False)
     timestamp = Column(DateTime, default=datetime.utcnow)
 
+from contextlib import contextmanager
+
 def get_engine(db_path: Path):
-    return create_engine(f"sqlite:///{db_path}", connect_args={"check_same_thread": False})
+    # On Windows, absolute paths for SQLite in SQLAlchemy should use 4 slashes
+    # or ensure forward slashes to avoid issues with drive letters.
+    path_str = str(db_path).replace('\\', '/')
+    return create_engine(f"sqlite:///{path_str}", connect_args={"check_same_thread": False})
 
 def init_db(db_path: Path):
     engine = get_engine(db_path)
     Base.metadata.create_all(engine)
     return sessionmaker(bind=engine)
+
+@contextmanager
+def atomic_session(Session):
+    """
+    Context manager for atomic database operations.
+    Ensures the session is committed on success and rolled back on failure.
+    """
+    session = Session()
+    try:
+        yield session
+        session.commit()
+    except Exception:
+        session.rollback()
+        raise
+    finally:
+        session.close()

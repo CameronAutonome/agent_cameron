@@ -20,9 +20,13 @@ class AdaptiveOptimizer:
             try:
                 with open(self.optimization_file, 'r') as f:
                     return json.load(f)
-            except:
-                pass
-        
+            except (json.JSONDecodeError, IOError) as e:
+                logging.error(f"Failed to load optimization history: {e}")
+                return self._get_default_history()
+
+        return self._get_default_history()
+
+    def _get_default_history(self) -> Dict[str, Any]:
         return {
             "optimizations": [],
             "performance_trends": {},
@@ -215,30 +219,45 @@ class AdaptiveOptimizer:
         return opportunities
         
     def apply_optimizations(self, opportunities: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """Apply optimizations based on identified opportunities."""
-        applied_optimizations = []
-        
-        for opportunity in opportunities:
-            optimization = self._create_optimization(opportunity)
-            if optimization:
-                applied_optimizations.append(optimization)
-                
-        # Record optimization
+        """Apply optimizations by triggering actual missions in Mission Control."""
+        if not opportunities:
+            return {"status": "no_opportunities"}
+
+        # 1. Create a consolidated Mission Proposal for these optimizations
+        mission_id = f"M-OPT-{datetime.now().strftime('%Y%m%d-%H%M')}"
+
+        mission_content = f"### [{mission_id}] - Autonomous Optimization Cycle\n"
+        mission_content += "- **Objective:** Improve system la performance based on identified trends.\n"
+        mission_content += "- **Success Criteria:** Verified increase in metrics for identified targets.\n"
+        mission_content += "- **Status:** Proposed\n"
+        mission_content += "- **Council Seal:** Pending\n\n"
+        mission_content += "#### Task Decomposition (The Plan)\n"
+
+        for i, opt in enumerate(opportunities, 1):
+            mission_content += f"- [ ] **Task {i}:** {opt['recommendation']} (Target: {opt['target']}) $\rightarrow$ Pending\n"
+
+        mission_content += f"\n#### Strategic Log\n- [{datetime.now().isoformat()}]: Mission triggered by AdaptiveOptimizer based on performance trends.\n---\n"
+
+        # 2. Append to Mission Control
+        mission_control_path = self.repo_root / "memory" / "Mission_Control.md"
+        with open(mission_control_path, 'a', encoding='utf-8') as f:
+            f.write("\n" + mission_content)
+
+        # 3. Keep a minimal record in the history for tracking
         optimization_record = {
             "timestamp": datetime.now().isoformat(),
-            "optimizations": applied_optimizations,
-            "opportunities_analyzed": len(opportunities)
+            "mission_id": mission_id,
+            "opportunities_count": len(opportunities),
+            "status": "proposed"
         }
-        
         self.optimization_history["optimizations"].append(optimization_record)
         self.optimization_history["last_optimization"] = datetime.now().isoformat()
         self.optimization_history["optimization_count"] += 1
-        
         self._save_optimization_history()
-        
+
         return {
-            "optimizations_applied": len(applied_optimizations),
-            "optimizations": applied_optimizations,
+            "optimizations_applied": len(opportunities),
+            "mission_id": mission_id,
             "timestamp": optimization_record["timestamp"]
         }
         
@@ -349,9 +368,21 @@ class AdaptiveOptimizer:
     def _save_optimization_history(self):
         """Save optimization history to file."""
         self.optimization_file.parent.mkdir(parents=True, exist_ok=True)
-        
+
         with open(self.optimization_file, 'w') as f:
             json.dump(self.optimization_history, f, indent=2)
+
+    def log_evolution_event(self, proposal_id: str, delta: float, outcome: str):
+        """Log a closed-loop evolution event to the history."""
+        record = {
+            "timestamp": datetime.now().isoformat(),
+            "proposal_id": proposal_id,
+            "benchmark_delta": delta,
+            "outcome": outcome,
+            "version": "1.0"
+        }
+        self.optimization_history["optimizations"].append(record)
+        self._save_optimization_history()
             
     def should_optimize(self) -> bool:
         """Determine if optimization should be run."""

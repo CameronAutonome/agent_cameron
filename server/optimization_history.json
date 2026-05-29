@@ -416,10 +416,44 @@
         }
       ],
       "opportunities_analyzed": 4
+    },
+    {
+      "timestamp": "2026-05-28T13:21:09.174027",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 40.0,
+            "target_accuracy": 55.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 40.0% to 55.0%"
+        }
+      ],
+      "opportunities_analyzed": 1
+    },
+    {
+      "timestamp": "2026-05-28T13:21:52.704551",
+      "optimizations": [
+        {
+          "type": "routing_accuracy",
+          "target": "analysis",
+          "action": "enhance_intent_recognition",
+          "parameters": {
+            "task_type": "analysis",
+            "current_accuracy": 40.0,
+            "target_accuracy": 55.0
+          },
+          "expected_improvement": "Improve analysis routing accuracy from 40.0% to 55.0%"
+        }
+      ],
+      "opportunities_analyzed": 1
     }
   ],
   "performance_trends": {},
   "rule_adjustments": {},
-  "last_optimization": "2026-05-20T15:03:30.591628",
-  "optimization_count": 11
+  "last_optimization": "2026-05-28T13:21:52.704585",
+  "optimization_count": 13
 }

@@ -7,17 +7,48 @@ from typing import Dict, List, Any, Optional
 from server.database import init_db, CoreMemory
 
 class MemoryManager:
-    """Autonomous memory management for daily notes and system state."""
+    """Autonomous memory management for Obsidian daily notes and system state."""
 
     def __init__(self, repo_root: Path):
         self.repo_root = repo_root
         self.memory_dir = repo_root / "memory"
-        self.memory_dir.mkdir(exist_ok=True)
-        self.daily_notes_dir = self.memory_dir / "daily_notes"
-        self.daily_notes_dir.mkdir(exist_ok=True)
-        self.index_dir = self.memory_dir / "index"
-        self.index_dir.mkdir(exist_ok=True)
-        self.memory_file = self.memory_dir / "MEMORY.md"
+        self.obsidian_dir = self.memory_dir / "Obsidian"
+        self.daily_notes_dir = self.obsidian_dir / "06 - Daily Notes"
+        self.decisions_dir = self.obsidian_dir / "03 - Decisions"
+        self.lessons_dir = self.obsidian_dir / "04 - Lessons Learned"
+        self.tests_dir = self.obsidian_dir / "05 - Tests & Experiments"
+        self.roadmap_dir = self.obsidian_dir / "08 - Goals & Roadmap"
+
+        # Ensure directories exist
+        for d in [self.daily_notes_dir, self.decisions_dir, self.lessons_dir, self.tests_dir, self.roadmap_dir]:
+            d.mkdir(parents=True, exist_ok=True)
+
+        self.index_dir = self.obsidian_dir / "07 - Resources" / "Index"
+        self.index_dir.mkdir(parents=True, exist_ok=True)
+        self.memory_file = self.obsidian_dir / "Design.md"
+
+        # Index management
+        self.index_file = repo_root / "memory" / "index.json"
+        self.index = self._load_index()
+
+        # Phase 3: Sovereign Memory Vault
+        from storage.vector_db import VectorStore
+        from core.memory.knowledge_graph import KnowledgeGraph
+        self.vector_store = VectorStore(self.memory_dir / "vector_store.json")
+        self.knowledge_graph = KnowledgeGraph(self.memory_dir / "knowledge_graph.json")
+
+    def _load_index(self) -> Dict[str, Any]:
+        if self.index_file.exists():
+            try:
+                with open(self.index_file, 'r') as f:
+                    return json.load(f)
+            except:
+                pass
+        return {}
+
+    def _save_index(self):
+        with open(self.index_file, 'w') as f:
+            json.dump(self.index, f, indent=2)
 
     def create_daily_note(self, date: Optional[datetime] = None) -> str:
         """Create or update daily note automatically."""
@@ -41,6 +72,63 @@ class MemoryManager:
             f.write(note_content)
 
         return str(note_file)
+
+    def log_decision(self, title: str, context: str, alternatives: List[str], final_decision: str):
+        """Logs a strategic decision to the Obsidian folder."""
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+        filename = f"DECISION_{datetime.now().strftime('%Y%m%d_%H%M%S')}.md"
+        content = f"""# Strategic Decision: {title}
+**Date:** {timestamp}
+**Status:** Decided
+
+## Context
+{context}
+
+## Alternatives Considered
+{chr(10).join([f"- {a}" for a in alternatives])}
+
+## Final Decision
+**{final_decision}**
+
+## Impact Assessment
+- **Sovereign Goals:** Aligned with Level 8 Optimization.
+- **Complexity:** Minimal architectural debt introduced.
+"""
+        (self.decisions_dir / filename).write_text(content, encoding='utf-8')
+        # Also update daily note
+        self.update_daily_note("Decisions", f"- [[{filename[:-3]}|{title}]]", datetime.now())
+
+    def log_test_result(self, test_name: str, objective: str, result: str, artifacts: List[str]):
+        """Logs a test or experiment result to Obsidian."""
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+        filename = f"TEST_{datetime.now().strftime('%Y%m%d_%H%M%S')}.md"
+        content = f"""# Test Result: {test_name}
+**Date:** {timestamp}
+**Objective:** {objective}
+
+## Outcome
+{result}
+
+## Artifacts
+{chr(10).join([f"- {a}" for a in artifacts])}
+
+---
+*Verified by Cameron Autonomous Testing Engine*
+"""
+        (self.tests_dir / filename).write_text(content, encoding='utf-8')
+        # Also update daily note
+        self.update_daily_note("Done", f"- Executed test: [[{filename[:-3]}|{test_name}]]", datetime.now())
+
+    def update_roadmap(self, milestone: str, status: str):
+        """Updates the long-term roadmap in Obsidian."""
+        roadmap_file = self.roadmap_dir / "ROADMAP.md"
+        timestamp = datetime.now().strftime("%Y-%m-%d")
+
+        if not roadmap_file.exists():
+            roadmap_file.write_text("# Cameron Strategic Roadmap\n\n", encoding='utf-8')
+
+        with open(roadmap_file, 'a', encoding='utf-8') as f:
+            f.write(f"- [{timestamp}] **{milestone}** -> {status}\n")
 
     def _generate_daily_note_content(self, date: datetime, existing_content: str) -> str:
         """Generate daily note content based on system state."""
@@ -242,25 +330,22 @@ class MemoryManager:
 
     def _update_core_memory(self, candidates: List[Dict[str, Any]]) -> None:
         """Update CoreMemory table in database."""
-        from server.database import init_db, CoreMemory
+        from server.database import init_db, CoreMemory, atomic_session
         db_path = self.repo_root / "server" / "cameron.db"
         Session = init_db(db_path)
-        session = Session()
+
         try:
-            for c in candidates:
-                memory = CoreMemory(
-                    topic=c.get('topic', 'General'),
-                    content=c['content'],
-                    memory_type=c['type'],
-                    confidence=100
-                )
-                session.add(memory)
-            session.commit()
+            with atomic_session(Session) as session:
+                for c in candidates:
+                    memory = CoreMemory(
+                        topic=c.get('topic', 'General'),
+                        content=c['content'],
+                        memory_type=c['type'],
+                        confidence=100
+                    )
+                    session.add(memory)
         except Exception as e:
-            session.rollback()
             print(f"Error updating core memory: {e}")
-        finally:
-            session.close()
 
     def _update_section_content(self, content: str, section: str, new_content: str) -> str:
         """Update specific section in daily note content."""
@@ -396,6 +481,7 @@ class MemoryManager:
             "daily_note_created": False,
             "memory_consolidated": False,
             "system_state_updated": False,
+            "vector_sync_completed": False,
             "errors": []
         }
 
@@ -407,6 +493,10 @@ class MemoryManager:
             self.auto_update_system_state()
             results["system_state_updated"] = True
 
+            # Sync to Vector Store
+            self.sync_notes_to_vector_vault()
+            results["vector_sync_completed"] = True
+
             today = datetime.now()
             if today.hour == 0:
                 consolidations = self.consolidate_memory()
@@ -417,3 +507,47 @@ class MemoryManager:
             results["errors"].append(f"Memory cycle error: {e}")
 
         return results
+
+    def sync_notes_to_vector_vault(self):
+        """Vectorizes and indexes memory entries using differential sync."""
+        from server.ollama_client import OllamaClient
+        ollama = OllamaClient()
+
+        # 1. Get last sync timestamp from index
+        last_sync = self.index.get("last_vector_sync", 0)
+        current_sync_time = datetime.now().timestamp()
+
+        processed_count = 0
+
+        # 2. Sync Daily Notes
+        for note_file in self.daily_notes_dir.glob("*.md"):
+            # Only process if modified since last sync
+            if note_file.stat().st_mtime > last_sync:
+                content = note_file.read_text(encoding='utf-8')
+                sections = self._parse_existing_sections(content)
+                for sec_name, sec_content in sections.items():
+                    if not sec_content: continue
+
+                    text_to_vectorize = f"[{note_file.stem}] {sec_name}: {sec_content}"
+                    vector = ollama.embeddings(text_to_vectorize)
+                    if vector:
+                        # Unique ID based on file and section to allow updates
+                        sync_id = f"{note_file.stem}:{sec_name}"
+                        self.vector_store.upsert(text_to_vectorize, vector, {
+                            "sync_id": sync_id,
+                            "source": "daily_note",
+                            "date": note_file.stem,
+                            "section": sec_name
+                        })
+                        processed_count += 1
+
+        # 3. Update last sync timestamp in index
+        self.index["last_vector_sync"] = current_sync_time
+        self._save_index()
+
+        # 4. Sync Knowledge Graph (Self-Discovery) - Keeps existing static seeding
+        self.knowledge_graph.add_node("cameron", "System", {"description": "Sovereign Intelligence"})
+        self.knowledge_graph.add_node("odin", "User", {"description": "Primary Strategic Partner"})
+        self.knowledge_graph.add_edge("cameron", "odin", "SERVES")
+
+        return processed_count

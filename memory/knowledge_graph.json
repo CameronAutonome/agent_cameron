@@ -1,0 +1,48 @@
+{
+  "nodes": {
+    "cameron": {
+      "label": "System",
+      "properties": {
+        "description": "Sovereign Intelligence"
+      },
+      "updated_at": "2026-05-29T20:37:37.369864"
+    },
+    "odin": {
+      "label": "User",
+      "properties": {
+        "description": "Primary Strategic Partner"
+      },
+      "updated_at": "2026-05-29T20:37:37.370687"
+    }
+  },
+  "edges": [
+    {
+      "source": "cameron",
+      "target": "odin",
+      "relationship": "SERVES",
+      "properties": {},
+      "created_at": "2026-05-29T20:33:22.142078"
+    },
+    {
+      "source": "cameron",
+      "target": "odin",
+      "relationship": "SERVES",
+      "properties": {},
+      "created_at": "2026-05-29T20:33:22.145610"
+    },
+    {
+      "source": "cameron",
+      "target": "odin",
+      "relationship": "SERVES",
+      "properties": {},
+      "created_at": "2026-05-29T20:37:37.367750"
+    },
+    {
+      "source": "cameron",
+      "target": "odin",
+      "relationship": "SERVES",
+      "properties": {},
+      "created_at": "2026-05-29T20:37:37.371781"
+    }
+  ]
+}

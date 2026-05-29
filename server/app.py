@@ -15,15 +15,21 @@ from fastapi.staticfiles import StaticFiles
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(REPO_ROOT / "server"))
 
-from background_orchestrator import AutonomousOrchestrator
+from core.orchestration.background import AutonomousOrchestrator
 from shadow_swarm_engine import ShadowSwarmEngine
 from agents_registry import AgentFileError, backup_and_write_agent, get_agent, list_agents
 from ollama_client import OllamaClient
 from server.run_store import RunStore
-from workflows import run_nostra_oracle
-from server.flexible_workflows import (run_flexible_mission_control, run_notifier_workflow, run_orchestrator_workflow, run_research_workflow, run_proposer_workflow)
+from core.workflows.nostra import run_nostra_workflow
+from core.workflows.flexible import (run_flexible_mission_control, run_notifier_workflow, run_orchestrator_workflow, run_research_workflow, run_proposer_workflow)
+import core.workflows.prototype
+import core.workflows.simulation
+import core.workflows.recursive_loop
+import core.workflows.aspiration
+import server.evolution_workflow
 from server_config import settings
 from schemas import (AgentBrief, AgentDetail, AgentUpdateRequest, AgentUpdateResponse, MissionRequest, RunBrief, RunDetail, HealthResponse, MessageResponse, ChatRequest, ChatResponse)
+from server.workflow_registry import registry
 
 
 
@@ -113,25 +119,11 @@ def api_create_mission(payload: MissionRequest, background_tasks: BackgroundTask
 
     def _execute_workflow(workflow: str, run_id: str, inputs: dict[str, Any]) -> None:
         try:
-            if workflow == "nostra_oracle":
-                run_nostra_oracle(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "flexible_mission_control":
-                run_flexible_mission_control(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "notifier":
-                run_notifier_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "research":
-                run_research_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "proposer":
-                run_proposer_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "orchestrator":
-                run_orchestrator_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "scout":
-                from server.flexible_workflows import run_scout_workflow
-                run_scout_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            elif workflow == "agentic_pivot":
-                from server.flexible_workflows import run_agentic_pivot_workflow
-                run_agentic_pivot_workflow(settings.repo_root, run_store, ollama_client, run_id, inputs)
-            else:
+            # Use the Registry to find the appropriate runner
+            try:
+                runner = registry.get(workflow)
+                runner(settings.repo_root, run_store, ollama_client, run_id, inputs)
+            except KeyError:
                 run_store.update_run(run_id, status="failed", error=f"Unsupported workflow: {workflow}")
                 run_store.append_log(run_id, f"Failed: unsupported workflow {workflow}")
                 return
@@ -141,12 +133,11 @@ def api_create_mission(payload: MissionRequest, background_tasks: BackgroundTask
 
     # 1. Dispatch standard mission
     background_tasks.add_task(_execute_workflow, payload.workflow, run["id"], payload.inputs)
-    
+
     # 2. Dispatch Shadow Mission (Parallel alternative strategy)
-    if "parent_run_id" not in payload.inputs: # Prevent infinite shadow loops
-        shadow_run_id = shadow_swarm.trigger_shadow_mission(payload.workflow, payload.inputs, run["id"])
-        if shadow_run_id:
-            background_tasks.add_task(_execute_workflow, payload.workflow, shadow_run_id, payload.inputs)
+    shadow_run_id = shadow_swarm.trigger_shadow_mission(payload.workflow, payload.inputs, run["id"])
+    if shadow_run_id:
+        background_tasks.add_task(_execute_workflow, payload.workflow, shadow_run_id, payload.inputs)
 
     return run
 
@@ -233,7 +224,7 @@ def api_approve_run(run_id: str, background_tasks: BackgroundTasks) -> dict[str,
         run_store.append_log(run_id, "✅ Human approval received. Resuming mission.")
         
         # Currently, only agentic_pivot uses checkpoints
-        from server.flexible_workflows import run_agentic_pivot_workflow
+        from core.workflows.flexible import run_agentic_pivot_workflow
         background_tasks.add_task(run_agentic_pivot_workflow, settings.repo_root, run_store, ollama_client, run_id, run["inputs"])
         
         return run

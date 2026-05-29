@@ -81,3 +81,18 @@ class OllamaClient:
             print(f"All endpoints and models failed. Last error: {last_exception}")
             raise last_exception
         raise RuntimeError("Failed to generate response: No endpoints or models succeeded.")
+
+    def embeddings(self, prompt: str, model: str = None) -> list[float]:
+        """Generates vector embeddings for a given prompt."""
+        url = f"{self.base_url}/api/embeddings"
+        payload = {
+            "model": model or self.model,
+            "prompt": prompt
+        }
+        try:
+            resp = requests.post(url, json=payload, timeout=self.timeout_seconds)
+            resp.raise_for_status()
+            return resp.json().get("embedding", [])
+        except Exception as e:
+            print(f"Failed to generate embeddings: {e}")
+            return []

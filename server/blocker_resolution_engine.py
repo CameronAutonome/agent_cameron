@@ -11,7 +11,7 @@ class BlockerResolutionEngine:
     
     def __init__(self, repo_root: Path):
         self.repo_root = repo_root
-        self.daily_notes_dir = repo_root / "memory" / "daily_notes"
+        self.daily_notes_dir = repo_root / "memory" / "Obsidian" / "06 - Daily Notes"
 
     def get_stale_blockers(self) -> List[Dict[str, Any]]:
         """Parses daily notes to find blockers that haven't been resolved."""
@@ -51,14 +51,18 @@ class BlockerResolutionEngine:
             return ""
 
         proposal_path = self.repo_root / "proposals" / f"blocker_solution_{timestamp}.md"
-        
+        proposal_path.parent.mkdir(parents=True, exist_ok=True)
+
         # Strategy selection
-        strategy = "Wait 30s and retry."
-        command = "python autostart.py --retry"
-        
-        if "port" in desc.lower() or "8000" in desc.lower():
-            strategy = "Change service port in config.py (Safest) or check conflicting PID."
-            command = "netstat -ano | findstr :8000"
+        port_match = re.search(r'(\d{4,5})', desc)
+        port = port_match.group(1) if port_match else "8000"
+
+        if "port" in desc.lower() or port_match:
+            strategy = f"Change service port in config.py (Safest) or check conflicting PID for port {port}."
+            command = f"netstat -ano | findstr :{port}"
+        else:
+            strategy = "Wait 30s and retry."
+            command = "python autostart.py --retry"
 
         content = f"""# Blocker: {name}
 **Description:** {desc}

@@ -31,23 +31,37 @@ class ShadowSwarmEngine:
     def trigger_shadow_mission(self, original_workflow: str, original_inputs: Dict[str, Any], parent_run_id: str) -> Optional[str]:
         """
         Triggers a shadow run only for complex or high-stakes missions.
+        Enforces a strict depth limit to prevent recursive shadow loops.
         """
+        MAX_SHADOW_DEPTH = 1 # Only allow 1 level of shadow branching
+
         # 1. Workflow Limit
         major_workflows = ["orchestrator", "research", "proposer", "scout"]
         if original_workflow not in major_workflows:
             return None
 
-        # 2. Strategic Limit (Complex/High-Stakes Only)
+        # 2. Depth Check (Loop Protection)
+        try:
+            parent_run = self.run_store.get_run(parent_run_id)
+            current_depth = parent_run.get("depth", 0)
+            if current_depth >= MAX_SHADOW_DEPTH:
+                logger.info(f"🌑 Shadow Swarm suppressed: Max depth {MAX_SHADOW_DEPTH} reached.")
+                return None
+        except Exception as e:
+            logger.error(f"Error verifying shadow depth: {e}")
+            return None
+
+        # 3. Strategic Limit (Complex/High-Stakes Only)
         prompt = original_inputs.get("prompt", "")
         if not self.assess_complexity(prompt):
             logger.info(f"⚪ Shadow Swarm skipped: Task is low-complexity.")
             return None
 
-        logger.info(f"🌑 Strategic Shadow Swarm triggered: {original_workflow}")
+        logger.info(f"🌑 Strategic Shadow Swarm triggered: {original_workflow} (Depth: {current_depth + 1})")
 
         # Prepare shadow inputs
         shadow_inputs = original_inputs.copy()
-        
+
         shadow_prompt = (
             f"{prompt}\n\n"
             f"--- SHADOW SWARM DIRECTIVE ---\n"
@@ -57,11 +71,15 @@ class ShadowSwarmEngine:
             f"3. Critique the 'obvious' path that a standard agent would take.\n"
             f"Provide your findings in a 'Shadow Report'."
         )
-        
+
         shadow_inputs["prompt"] = shadow_prompt
         shadow_inputs["constraints"] = "Shadow Swarm Mode (Contrarian/Alternative)"
-        shadow_inputs["parent_run_id"] = parent_run_id 
+        shadow_inputs["parent_run_id"] = parent_run_id
 
-        # Create the shadow run
+        # Create the shadow run with incremented depth
         shadow_run = self.run_store.create_run(original_workflow, shadow_inputs)
+
+        # Update the run store to include depth for the next potential generation
+        self.run_store.update_run(shadow_run["id"], depth=current_depth + 1)
+
         return shadow_run["id"]

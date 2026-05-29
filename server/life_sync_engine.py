@@ -28,17 +28,25 @@ class LifeSyncEngine:
             session.close()
 
     def get_active_triggers(self, current_date: datetime = None) -> List[Dict[str, Any]]:
-        """Identifies events that should trigger a mission today."""
+        """Identifies events that should trigger a mission today or proactively."""
         if current_date is None:
             current_date = datetime.now()
 
-        current_date_str = current_date.strftime("%Y-%m-%d")
         events = self.parse_scheduled_events()
         active_triggers = []
 
         for event in events:
-            # Trigger on exact date or on reminder trigger date
-            if event["date"] == current_date_str or event["reminder_trigger"] == current_date_str:
+            event_date = datetime.strptime(event["date"], "%Y-%m-%d")
+            reminder_date = datetime.strptime(event["reminder_trigger"], "%Y-%m-%d") if event["reminder_trigger"] else None
+            
+            # Proactive Rule: If event is in < 3 days and no mission has run, trigger simulation
+            days_until = (event_date - current_date).days
+            
+            if event["date"] == current_date.strftime("%Y-%m-%d") or event["reminder_trigger"] == current_date.strftime("%Y-%m-%d"):
+                event["is_immediate"] = True
+                active_triggers.append(event)
+            elif 0 < days_until <= 3:
+                event["is_proactive"] = True
                 active_triggers.append(event)
 
         return active_triggers
@@ -47,6 +55,13 @@ class LifeSyncEngine:
         """Generates a high-signal mission prompt for the given event."""
         description = event["description"]
         date = event["date"]
+        
+        if event.get("is_proactive"):
+            return (
+                f"PROACTIVE SIMULATION: The event '{description}' is occurring in {date} (approx. 3 days).\n"
+                f"Task: Run a 'What-If' simulation to identify potential risks. "
+                f"Simulate travel delays, weather impacts, or schedule conflicts and propose mitigation strategies."
+            )
 
         return (
             f"PROACTIVE MISSION: The event '{description}' is approaching (scheduled for {date}).\n\n"

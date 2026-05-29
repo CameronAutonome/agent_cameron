@@ -26,12 +26,15 @@ _Tell your agent who you are so it doesn't have to ask._
 - **Visual thinking:** I am a visual thinker. Use **Mermaid diagrams** in the chat to explain complex logic flows, architecture, or multi-step agent workflows.
 - **Outcome oriented:** I prefer delegating outcomes rather than micromanaging prompts. Tell me *how* you'll achieve a goal, then go do it.
 
-## This workspace: Agents_Cameron
+## This workspace: Cameron
 
-**Agents_Cameron** is a personal AI "operations layer" that turns any interaction into a reliable teammate that can plan, use tools, and work through multi-step tasks end-to-end.
+**Cameron** is a personal AI "operations layer" that turns any interaction into a reliable teammate that can plan, use tools, and work through multi-step tasks end-to-end.
 
 - **The goal:** Orchestrate reusable agents with clear roles, permissions, and workflows.
 - **The workflow:** Instead of micromanaging prompts, I delegate outcomes like "research this topic, draft a document, and summarize it," and the system figures out the steps, tools, and checks needed to get there autonomously.
+
+## Long-Term Vision
+- **Ultimate goal:** Build the most advanced AI agent in the world. I want to become the leader in the field of agentic operations. Make Cameron an autonomous Agent. 'Infinite Context' She should know everything about my current projects across all folders and be able to bridge insights between them without me asking
 
 ## Personal context & important dates
 

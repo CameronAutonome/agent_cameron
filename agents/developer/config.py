@@ -1,9 +1,10 @@
 # agents/developer/config.py
 from dataclasses import dataclass
+from agents.base_config import AgentConfig
 from config.model_config import model_config
 
 @dataclass
-class DeveloperConfig:
+class DeveloperConfig(AgentConfig):
     temperature: float = 0.2
     max_tokens: int = 8192
 

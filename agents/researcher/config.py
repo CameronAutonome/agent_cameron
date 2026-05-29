@@ -1,9 +1,10 @@
 # agents/researcher/config.py
 from dataclasses import dataclass
+from agents.base_config import AgentConfig
 from config.model_config import model_config
 
 @dataclass
-class ResearcherConfig:
+class ResearcherConfig(AgentConfig):
     temperature: float = 0.4
     max_tokens: int = 8192
 
